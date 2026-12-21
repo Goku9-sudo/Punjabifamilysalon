@@ -1,0 +1,22 @@
+{
+  "name": "punjabi-family-salon",
+  "version": "1.0.0",
+  "description": "Production-quality local-first walk-in queue management system for Punjabi Family Salon, Frisco TX",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/run-all-tests.js"
+  },
+  "keywords": [
+    "salon",
+    "queue-management",
+    "punjabi-family-salon",
+    "frisco"
+  ],
+  "author": "Punjabi Family Salon",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2"
+  }
+}

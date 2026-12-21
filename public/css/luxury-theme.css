@@ -1,0 +1,189 @@
+:root {
+  --stage: #0F0A0E;
+  --plum: #3D093F;
+  --panel: #0E090A;
+  --panel-deep: #09090B;
+  --surface: #1B1A1F;
+  --surface-hover: #242229;
+  --gold: #D1AC58;
+  --gold-light: #F4D781;
+  --gold-hot: #FFF0B0;
+  --gold-antique: #A77B32;
+  --ivory: #F8F5F1;
+  --service: #E9CA85;
+  --muted: #D9D5D6;
+  --waiting-border: #333036;
+  --emerald: #10B981;
+  --crimson: #EF4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 26%, #321A0E 0%, transparent 36%),
+    radial-gradient(ellipse at 77% 77%, #28120E 0%, transparent 34%),
+    var(--stage);
+  color: var(--ivory);
+  min-height: 100vh;
+}
+
+.luxury-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 26px;
+  background:
+    radial-gradient(ellipse at 54% 90%, #3D093F 0%, #220A22 32%, transparent 65%),
+    linear-gradient(90deg, #190C0D, #170B16 55%, #100B0F);
+  border-bottom: 2px solid var(--gold);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.salon-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: 50% 34%;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 12px rgba(167, 123, 50, 0.35);
+  flex-shrink: 0;
+}
+
+.brand-text h1 {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1.05;
+}
+
+.gold-word {
+  font: 900 clamp(22px, 2.3vw, 32px)/1 Montserrat, "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.6px;
+  color: var(--gold-light);
+  background: linear-gradient(180deg, #FFF1BD 0%, #F1CD70 30%, #BE8530 58%, #F2C45D 82%, #D5A34A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.white-word {
+  font: 600 clamp(19px, 2vw, 27px)/1 "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  color: var(--ivory);
+}
+
+.brand-sub {
+  margin-top: 4px;
+  font: 500 11px/1.2 Montserrat, "Segoe UI", Arial, sans-serif;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.brand-sub .dot {
+  color: var(--gold-light);
+}
+
+.script-accent {
+  font-family: Allura, Gabriola, "Segoe Script", cursive;
+  color: var(--gold-light);
+}
+
+.nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-pill {
+  text-decoration: none;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  color: var(--ivory);
+  font-family: Montserrat, "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+}
+
+.nav-pill:hover {
+  border-color: var(--gold-hot);
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.nav-pill.gold {
+  background: linear-gradient(180deg, #FFF1BD 0%, #F1CD70 40%, #D5A34A 100%);
+  color: #120B0B;
+  border-color: var(--gold-hot);
+}
+
+.nav-pill.excel {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #A7F3D0;
+}
+
+.luxury-panel {
+  border: 2px solid var(--gold);
+  border-radius: 21px;
+  background:
+    radial-gradient(ellipse at 100% 78%, #29130E 0%, transparent 45%),
+    linear-gradient(145deg, #170D0A, #0E090A 40%, #09090B 85%);
+  box-shadow: inset 0 0 20px rgba(167, 123, 50, 0.1);
+}
+
+.circle-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  background: #211709;
+  font: 800 14px/1 Montserrat, "Segoe UI", Arial, sans-serif;
+  flex-shrink: 0;
+}
+
+.gold-btn {
+  border: 1.5px solid var(--gold-hot);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #FFF1BD 0%, #F1CD70 45%, #BE8530 100%);
+  color: #120B0B;
+  font-family: Montserrat, "Segoe UI", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(214, 154, 56, 0.35);
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+
+.gold-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.gold-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punjabi Family Salon — Walk-In Lounge Display</title>
+  <link rel="stylesheet" href="/css/display.css" />
+</head>
+<body class="display-only">
+  <div class="display-viewport">
+    <main class="display-stage">
+      <header class="display-header">
+        <svg class="header-leaves" viewBox="0 0 90 142" fill="none" aria-hidden="true">
+          <path d="M4 138C14 96 34 54 78 10C58 58 44 96 34 138" stroke="url(#leafGold)" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M16 112C5 86 7 58 20 34C24 62 24 88 16 112Z" fill="url(#leafGold)" opacity="0.82"/>
+          <path d="M36 82C30 56 38 30 58 14C52 40 46 64 36 82Z" fill="url(#leafGold)" opacity="0.92"/>
+          <path d="M54 50C58 34 70 20 84 12C76 28 66 40 54 50Z" fill="url(#leafGold)" opacity="0.78"/>
+          <path d="M6 72C0 52 4 32 14 16C16 36 14 54 6 72Z" fill="url(#leafGold)" opacity="0.65"/>
+          <defs>
+            <linearGradient id="leafGold" x1="0" y1="0" x2="84" y2="138" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF0B0"/>
+              <stop offset="48%" stop-color="#D1AC58"/>
+              <stop offset="100%" stop-color="#8A5E1B"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <h1 class="brand-title">
+          <span class="punjabi">PUNJABI</span>
+          <span class="family">FAMILY SALON</span>
+        </h1>
+        <p class="brand-subtitle">FRISCO, TEXAS <span class="subtitle-dot">&bull;</span> WALK-IN LOUNGE</p>
+
+        <div class="clock">
+          <time class="clock-time" id="liveClock">--:--:-- --</time>
+          <div class="clock-date" id="liveDate">---</div>
+        </div>
+
+        <div class="header-script">
+          <span>Look Good<br>Feel Great</span>
+          <svg class="header-swash" viewBox="0 0 180 18" fill="none" aria-hidden="true">
+            <path d="M8 13C56 5 118 4 172 10" stroke="url(#swashGold)" stroke-width="3" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="swashGold" x1="8" y1="12" x2="172" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D1AC58" stop-opacity="0.15"/>
+                <stop offset="50%" stop-color="#FFF0B0"/>
+                <stop offset="100%" stop-color="#A77B32"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </header>
+
+      <section class="promo-panel">
+        <img
+          src="/assets/display/brand-panel.png"
+          alt="Punjabi Family Salon. More than a haircut, a better you. Haircuts, Beard Care, Hair Color, Facials. Welcome to the Family."
+        />
+      </section>
+
+      <section class="queue-panel" aria-label="Customer queue">
+        <div class="section-heading">
+          <h2>
+            <svg class="icon-megaphone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.6 3.2c-.3-.1-.7 0-1 .2L9.7 8H4.5C3.1 8 2 9.1 2 10.5v2C2 13.9 3.1 15 4.5 15h.9l1.8 5.2c.2.5.7.8 1.2.8h2.1c.4 0 .8-.2 1-.5s.2-.7.1-1.1L10.3 15l7.3 4.6c.3.2.7.3 1 .1.3-.2.4-.5.4-.9V4.1c0-.4-.2-.8-.4-.9ZM20.5 8.5v6c1.2-.6 2-1.7 2-3s-.8-2.4-2-3Z"/>
+            </svg>
+            <span>NOW CALLING</span>
+          </h2>
+          <span class="section-count">
+            <svg class="icon-group" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/>
+            </svg>
+            <span id="called-count">0 CALLED</span>
+          </span>
+        </div>
+
+        <div class="calling-list" id="calling-list"></div>
+
+        <div class="section-heading waiting-heading">
+          <h2>
+            <svg class="icon-hourglass" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 2v2h1v2.6c0 1.7.8 3.2 2.1 4.2L10.6 12l-1.5 1.2C7.8 14.2 7 15.7 7 17.4V20H6v2h12v-2h-1v-2.6c0-1.7-.8-3.2-2.1-4.2L13.4 12l1.5-1.2C16.2 9.8 17 8.3 17 6.6V4h1V2H6Zm3 2h6v2.6c0 1.1-.5 2.1-1.4 2.8L12 10.7l-1.6-1.3C9.5 8.7 9 7.7 9 6.6V4Zm0 13.4c0-1.1.5-2.1 1.4-2.8L12 13.3l1.6 1.3c.9.7 1.4 1.7 1.4 2.8V20H9v-2.6Z"/>
+            </svg>
+            <span>WAITING IN LINE</span>
+          </h2>
+          <span class="section-count">
+            <svg class="icon-group" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/>
+            </svg>
+            <span id="waiting-count">0 WAITING</span>
+          </span>
+        </div>
+
+        <div class="waiting-body">
+          <div class="waiting-list" id="waiting-list"></div>
+          <div class="waiting-watermark" aria-hidden="true">Good<br>Hair<br><span class="watermark-line3">Happier People ♥</span></div>
+        </div>
+      </section>
+
+      <footer class="display-footer">
+        <span class="footer-left">
+          <svg class="footer-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/>
+          </svg>
+          <span>Punjabi Family Salon &bull; Frisco, TX &bull; Premium Grooming For The Entire Family</span>
+          <span id="stale-indicator" class="stale-indicator" hidden>Reconnecting&hellip;</span>
+        </span>
+        <span class="footer-right">
+          <svg class="footer-lotus" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3.5c2.2 3.2 3.1 6.1 3.1 8.8 0 1.7-1.4 3.1-3.1 3.1s-3.1-1.4-3.1-3.1c0-2.7.9-5.6 3.1-8.8ZM5.4 9.6c2.5 1.1 3.7 3.2 3.8 6-3.3.1-5.6-1.5-5.6-3.7 0-1.1.7-1.9 1.8-2.3Zm13.2 0c1.1.4 1.8 1.2 1.8 2.3 0 2.2-2.3 3.8-5.6 3.7.1-2.8 1.3-4.9 3.8-6ZM4.5 17.8h15v1.6h-15v-1.6Z"/>
+          </svg>
+          <span>BEAUTY BRINGS PEOPLE TOGETHER</span>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/js/display.js"></script>
+</body>
+</html>

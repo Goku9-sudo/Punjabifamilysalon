@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Self Check-In — Punjabi Family Salon</title>
+  <link rel="stylesheet" href="/css/luxury-theme.css" />
+  <style>
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+    .kiosk-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .kiosk-card { width: 100%; max-width: 740px; padding: 28px 30px; }
+    .kiosk-header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #8E774F;
+    }
+    .kiosk-header .tag {
+      display: inline-block;
+      font: 700 11px/1.2 Montserrat, "Segoe UI", Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      background: #211709;
+      border: 1px solid var(--gold);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .kiosk-header h2 {
+      font: 800 clamp(22px, 3vw, 30px)/1.15 Montserrat, "Segoe UI", Arial, sans-serif;
+      color: var(--ivory);
+      margin-bottom: 6px;
+    }
+    .kiosk-header p { color: var(--muted); font-size: 14px; }
+    .field { margin-bottom: 16px; }
+    label {
+      display: block;
+      font: 700 11px/1.2 Montserrat, "Segoe UI", Arial, sans-serif;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    input {
+      width: 100%;
+      background: #1B1A1F;
+      border: 1px solid var(--waiting-border);
+      color: var(--ivory);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(209, 172, 88, 0.18);
+    }
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .chip {
+      background: linear-gradient(100deg, #1D1B20, #17161B);
+      border: 1px solid var(--waiting-border);
+      color: var(--ivory);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .chip:hover { border-color: var(--gold); }
+    .chip.selected {
+      background: linear-gradient(180deg, #432701 0%, #20110B 20%, #120B0B 75%, #20110B 100%);
+      border-color: var(--gold-hot);
+      color: var(--gold-light);
+      box-shadow: inset 0 0 12px rgba(214, 154, 56, 0.3);
+    }
+    .submit-btn { width: 100%; margin-top: 8px; padding: 16px; font-size: 17px; }
+    .error-msg {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #FECACA;
+      display: none;
+    }
+    .success-panel { display: none; text-align: center; padding: 24px 12px; }
+    .success-panel .pos-badge {
+      display: inline-block;
+      margin: 18px 0;
+      padding: 14px 32px;
+      border-radius: 17px;
+      background: linear-gradient(180deg, #432701 0%, #20110B 14%, #120B0B 45%, #120B0B 72%, #20110B 90%, #432701 100%);
+      border: 2px solid var(--gold-hot);
+      font: 800 30px/1 Montserrat, "Segoe UI", Arial, sans-serif;
+      color: var(--gold-light);
+      box-shadow: inset 0 0 22px rgba(214, 154, 56, 0.3), 0 0 15px rgba(214, 154, 56, 0.3);
+    }
+    .secondary-btn {
+      margin-top: 16px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: var(--surface);
+      color: var(--gold-light);
+      font-family: Montserrat, "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="luxury-header">
+    <div class="brand-lockup">
+      <img class="salon-thumb" src="/assets/display/brand-panel.png" alt="Punjabi Family Salon Logo" />
+      <div class="brand-text">
+        <h1><span class="gold-word">PUNJABI</span> <span class="white-word">FAMILY SALON</span></h1>
+        <div class="brand-sub">FRISCO, TEXAS <span class="dot">&bull;</span> WALK-IN CHECK-IN KIOSK</div>
+      </div>
+    </div>
+    <span class="script-accent" style="font-size:34px;transform:rotate(-5deg);">Welcome to the Family ♥</span>
+  </header>
+
+  <main class="kiosk-wrap">
+    <div class="luxury-panel kiosk-card">
+      <div class="kiosk-header">
+        <div class="tag">Self Check-In</div>
+        <h2>Join the Walk-In Lounge</h2>
+        <p>Enter your name, phone number, and select your desired service(s) below.</p>
+      </div>
+
+      <form id="kioskForm">
+        <div class="field">
+          <label for="custName">Full Name *</label>
+          <input id="custName" type="text" placeholder="e.g., Jaswinder Singh" required autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="custPhone">Phone Number *</label>
+          <input id="custPhone" type="tel" placeholder="(469) 555-0199" required autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label>Select Service(s) *</label>
+          <div class="chips" id="serviceChips">
+            <button type="button" class="chip" data-service="Men's Haircut">Men's Haircut</button>
+            <button type="button" class="chip" data-service="Beard Trim & Shape">Beard Trim &amp; Shape</button>
+            <button type="button" class="chip" data-service="Royal Hot Towel Shave">Royal Hot Towel Shave</button>
+            <button type="button" class="chip" data-service="Women's Haircut & Styling">Women's Haircut &amp; Styling</button>
+            <button type="button" class="chip" data-service="Signature Blowout">Signature Blowout</button>
+            <button type="button" class="chip" data-service="Hair Color / Highlights">Hair Color / Highlights</button>
+            <button type="button" class="chip" data-service="Kids Haircut">Kids Haircut</button>
+            <button type="button" class="chip" data-service="Facial & Head Massage">Facial &amp; Head Massage</button>
+            <button type="button" class="chip" data-service="Bridal & Groom Package">Bridal &amp; Groom Package</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="custNotes">Optional Notes (stylist preference, etc.)</label>
+          <input id="custNotes" type="text" placeholder="Optional" autocomplete="off" />
+        </div>
+
+        <button id="submitBtn" class="gold-btn submit-btn" type="submit">Join Walk-In Queue</button>
+        <div id="errorMsg" class="error-msg"></div>
+      </form>
+
+      <div id="successPanel" class="success-panel">
+        <div class="script-accent" style="font-size:44px;">Welcome to the Family ♥</div>
+        <h2 style="font:800 26px/1.2 Montserrat,'Segoe UI',Arial,sans-serif;color:#F8F5F1;margin-top:6px;">You Are Checked In!</h2>
+        <p id="welcomeText" style="color:#D9D5D6;margin-top:8px;font-size:15px;"></p>
+        <div class="pos-badge" id="positionBadge">Position #1</div>
+        <p style="color:#D9D5D6;font-size:14px;">Please relax in the lounge. Your first name will be announced on the TV screen when your stylist is ready.</p>
+        <button type="button" id="resetKioskBtn" class="secondary-btn">Check In Next Guest</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('kioskForm');
+    const phoneInput = document.getElementById('custPhone');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const successPanel = document.getElementById('successPanel');
+    const selectedServices = new Set();
+    let resetTimer = null;
+
+    function formatPhone(raw) {
+      const digits = raw.replace(/\D/g, '').slice(0, 10);
+      if (digits.length <= 3) return digits;
+      if (digits.length <= 6) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+      return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+    }
+
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = formatPhone(phoneInput.value);
+    });
+
+    document.getElementById('serviceChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      const svc = btn.dataset.service;
+      if (selectedServices.has(svc)) {
+        selectedServices.delete(svc);
+        btn.classList.remove('selected');
+      } else {
+        selectedServices.add(svc);
+        btn.classList.add('selected');
+      }
+    });
+
+    function resetKiosk() {
+      if (resetTimer) clearTimeout(resetTimer);
+      form.reset();
+      selectedServices.clear();
+      document.querySelectorAll('.chip.selected').forEach(el => el.classList.remove('selected'));
+      errorMsg.style.display = 'none';
+      successPanel.style.display = 'none';
+      form.style.display = 'block';
+    }
+
+    document.getElementById('resetKioskBtn').addEventListener('click', resetKiosk);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorMsg.style.display = 'none';
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = phoneInput.value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+      const service = Array.from(selectedServices).join(', ');
+
+      if (!name || !phone || !service) {
+        errorMsg.textContent = 'Please enter your name, phone number, and select at least one service.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Checking In...';
+
+      try {
+        const res = await fetch('/api/checkin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, service, notes })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Could not complete check-in');
+        }
+
+        document.getElementById('welcomeText').textContent = `${data.customer.name} • ${data.customer.service}`;
+        document.getElementById('positionBadge').textContent = `Position #${data.position}`;
+        form.style.display = 'none';
+        successPanel.style.display = 'block';
+
+        resetTimer = setTimeout(resetKiosk, 8000);
+      } catch (err) {
+        errorMsg.textContent = err.message;
+        errorMsg.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Join Walk-In Queue';
+      }
+    });
+  </script>
+</body>
+</html>

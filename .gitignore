@@ -1,0 +1,15 @@
+node_modules/
+data/
+*.db
+*.db-*
+*.sqlite*
+*.xlsx
+*.csv
+*.log
+.env
+.env.*
+tv-backup-*/
+tv-*.png
+.vscode/
+.DS_Store
+Thumbs.db

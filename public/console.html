@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operations Console — Punjabi Family Salon</title>
+  <link rel="stylesheet" href="/css/luxury-theme.css" />
+  <style>
+    .console-wrap { max-width: 1440px; margin: 0 auto; padding: 18px 20px 28px; }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: #0D0B09;
+      font: 700 11px/1 Montserrat, "Segoe UI", Arial, sans-serif;
+      color: var(--muted);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: #0D0B09;
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 13px 14px;
+      text-align: center;
+      box-shadow: inset 0 0 14px rgba(167, 123, 50, 0.12);
+    }
+    .stat-card .num { font: 700 28px/1.1 Georgia, serif; color: var(--gold-light); }
+    .stat-card .lbl { font: 700 11px/1.3 Montserrat, "Segoe UI", Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.9px; color: var(--muted); margin-top: 3px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .panel { padding: 22px; }
+    .panel-title {
+      font: 800 18px/1.2 Montserrat, "Segoe UI", Arial, sans-serif;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #8E774F;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font: 700 11px/1.2 Montserrat, "Segoe UI", Arial, sans-serif;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--waiting-border);
+      background: #1B1A1F;
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(209, 172, 88, 0.18);
+    }
+    .chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .chip {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--waiting-border);
+      background: linear-gradient(100deg, #1D1B20, #17161B);
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .chip:hover { border-color: var(--gold); }
+    .chip.selected {
+      background: linear-gradient(180deg, #432701 0%, #20110B 20%, #120B0B 75%, #20110B 100%);
+      border-color: var(--gold-hot);
+      color: var(--gold-light);
+      box-shadow: inset 0 0 10px rgba(214, 154, 56, 0.3);
+    }
+    .primary-btn { width: 100%; padding: 13px; font-size: 14px; }
+    .stylist-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 18px;
+      padding: 16px;
+      border: 2px solid var(--gold-hot);
+      border-radius: 17px;
+      background: linear-gradient(180deg, #432701 0%, #20110B 14%, #120B0B 45%, #120B0B 72%, #20110B 90%, #432701 100%);
+      box-shadow: inset 0 0 22px rgba(214, 154, 56, 0.25), 0 0 12px rgba(214, 154, 56, 0.25);
+    }
+    .stylist-bar .field { flex: 1; min-width: 220px; margin-bottom: 0; }
+    .call-next-btn { padding: 13px 26px; font-size: 15px; white-space: nowrap; }
+    .section-title {
+      font: 800 15px/1 Montserrat, "Segoe UI", Arial, sans-serif;
+      color: var(--gold-light);
+      margin: 18px 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #8E774F;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .queue-list { display: flex; flex-direction: column; gap: 10px; }
+    .queue-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: linear-gradient(100deg, #1D1B20, #17161B);
+      border: 1px solid var(--waiting-border);
+      border-radius: 12px;
+    }
+    .queue-item.called {
+      border: 2px solid var(--gold-hot);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #432701 0%, #20110B 14%, #120B0B 42%, #120B0B 70%, #20110B 88%, #432701 100%);
+      box-shadow: inset 0 0 18px rgba(214, 154, 56, 0.28), 0 0 10px rgba(214, 154, 56, 0.28);
+    }
+    .item-meta strong { font-size: 17px; color: var(--ivory); }
+    .item-meta .sub { font-size: 13px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
+    .pos-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: #211709;
+      color: var(--gold-light);
+      font: 700 11px/1.2 Montserrat, "Segoe UI", Arial, sans-serif;
+      margin-right: 8px;
+    }
+    .item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm {
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: none;
+      font-family: Montserrat, "Segoe UI", Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-serve { background: var(--emerald); color: #052E16; }
+    .btn-call {
+      background: linear-gradient(180deg, #FFF1BD 0%, #F1CD70 50%, #D5A34A 100%);
+      color: #120B0B;
+      border: 1px solid var(--gold-hot);
+    }
+    .btn-remove {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #FECACA;
+    }
+    .empty-state {
+      padding: 20px;
+      text-align: center;
+      color: rgba(217, 213, 214, 0.55);
+      border: 1px dashed rgba(209, 172, 88, 0.28);
+      border-radius: 12px;
+      font-size: 13px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      background: #120B0B;
+      border: 1.5px solid var(--gold-hot);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      display: none;
+      z-index: 50;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal { width: 100%; max-width: 430px; padding: 22px; }
+    .modal h3 { font: 800 18px/1.2 Montserrat, "Segoe UI", Arial, sans-serif; color: var(--gold-light); margin-bottom: 8px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <header class="luxury-header">
+    <div class="brand-lockup">
+      <img class="salon-thumb" src="/assets/display/brand-panel.png" alt="Punjabi Family Salon Logo" />
+      <div class="brand-text">
+        <h1><span class="gold-word">PUNJABI</span> <span class="white-word">FAMILY SALON</span></h1>
+        <div class="brand-sub">FRISCO, TEXAS <span class="dot">&bull;</span> OPERATIONS CONSOLE</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <span class="sync-pill">Sync: <span id="syncStatus">Connecting...</span></span>
+      <a class="nav-pill" href="/">Portal</a>
+      <a class="nav-pill" href="/register" target="_blank">Kiosk</a>
+      <a class="nav-pill gold" href="/display" target="_blank">TV Display</a>
+      <a class="nav-pill excel" href="/api/reports/today/excel">Today's Excel</a>
+      <a class="nav-pill excel" href="/api/reports/all/excel">All-Time Excel</a>
+    </div>
+  </header>
+
+  <div class="console-wrap">
+    <section class="stats-row">
+      <div class="stat-card"><div class="num" id="statWaiting">0</div><div class="lbl">Waiting</div></div>
+      <div class="stat-card"><div class="num" id="statCalled">0</div><div class="lbl">Now Called</div></div>
+      <div class="stat-card"><div class="num" id="statServed">0</div><div class="lbl">Served Today</div></div>
+      <div class="stat-card"><div class="num" id="statRemoved">0</div><div class="lbl">Removed Today</div></div>
+      <div class="stat-card"><div class="num" id="statAvgWait">0m</div><div class="lbl">Avg Wait</div></div>
+    </section>
+
+    <main class="layout">
+      <section class="luxury-panel panel">
+        <div class="panel-title">
+          <span>RECEPTION CHECK-IN</span>
+          <span class="script-accent" style="font-size:26px;">Walk-In Guest</span>
+        </div>
+        <form id="checkinForm">
+          <div class="field">
+            <label for="nameInput">Customer Name *</label>
+            <input id="nameInput" type="text" placeholder="e.g., Jaswinder Singh" required autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="phoneInput">Phone Number *</label>
+            <input id="phoneInput" type="tel" placeholder="(469) 555-0199" required autocomplete="off" />
+          </div>
+          <div class="field">
+            <label>Requested Service(s) *</label>
+            <div class="chips" id="serviceChips">
+              <button type="button" class="chip" data-service="Men's Haircut">Men's Haircut</button>
+              <button type="button" class="chip" data-service="Beard Trim & Shape">Beard Trim &amp; Shape</button>
+              <button type="button" class="chip" data-service="Royal Hot Towel Shave">Royal Hot Towel Shave</button>
+              <button type="button" class="chip" data-service="Women's Haircut & Styling">Women's Haircut</button>
+              <button type="button" class="chip" data-service="Signature Blowout">Signature Blowout</button>
+              <button type="button" class="chip" data-service="Hair Color / Highlights">Hair Color</button>
+              <button type="button" class="chip" data-service="Kids Haircut">Kids Haircut</button>
+              <button type="button" class="chip" data-service="Facial & Head Massage">Facial &amp; Massage</button>
+              <button type="button" class="chip" data-service="Bridal & Groom Package">Bridal / Groom</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="customServiceInput">Custom Service (optional)</label>
+            <input id="customServiceInput" type="text" placeholder="Add another service if needed" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="notesInput">Internal Staff Notes (hidden from TV)</label>
+            <input id="notesInput" type="text" placeholder="e.g., Prefers Chair 2" autocomplete="off" />
+          </div>
+          <button id="checkinBtn" class="gold-btn primary-btn" type="submit">+ Add To Walk-In Queue</button>
+        </form>
+      </section>
+
+      <section class="luxury-panel panel">
+        <div class="stylist-bar">
+          <div class="field">
+            <label for="stylistSelect">Active Stylist Station</label>
+            <select id="stylistSelect">
+              <option value="Stylist 1 (Gurpreet)">Stylist 1 (Gurpreet)</option>
+              <option value="Stylist 2 (Simran)">Stylist 2 (Simran)</option>
+              <option value="Stylist 3 (Harpreet)">Stylist 3 (Harpreet)</option>
+              <option value="Stylist 4 (Manpreet)">Stylist 4 (Manpreet)</option>
+              <option value="Stylist 5 (Jasleen)">Stylist 5 (Jasleen)</option>
+              <option value="Stylist 6 (Vikram)">Stylist 6 (Vikram)</option>
+              <option value="Stylist 7 (Raj)">Stylist 7 (Raj)</option>
+            </select>
+          </div>
+          <button id="callNextBtn" class="gold-btn call-next-btn" type="button">CALL NEXT CUSTOMER</button>
+        </div>
+
+        <div class="section-title">NOW CALLED (<span id="calledCountBadge">0</span>)</div>
+        <div id="calledList" class="queue-list"></div>
+
+        <div class="section-title">WAITING IN LINE (<span id="waitingCountBadge">0</span>)</div>
+        <div id="waitingList" class="queue-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="removeModal" class="modal-backdrop">
+    <div class="luxury-panel modal">
+      <h3>Remove Customer From Queue</h3>
+      <p id="removeModalDesc" style="color:#D9D5D6;font-size:13px;margin-bottom:12px;"></p>
+      <div class="field">
+        <label for="removeReasonInput">Reason (optional, saved in Excel history)</label>
+        <input id="removeReasonInput" type="text" placeholder="e.g., No-show or left early" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancelRemoveBtn" class="btn-sm" style="background:#333036;color:#fff;">Cancel</button>
+        <button type="button" id="confirmRemoveBtn" class="btn-sm" style="background:#EF4444;color:#fff;">Confirm Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/console.js"></script>
+</body>
+</html>
