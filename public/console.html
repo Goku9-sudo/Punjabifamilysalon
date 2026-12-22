@@ -26,11 +26,10 @@
     }
     .stat-card {
       background: #0D0B09;
-      border: 1.5px solid var(--gold);
+      border: 1px solid #413932;
       border-radius: 16px;
       padding: 13px 14px;
       text-align: center;
-      box-shadow: inset 0 0 14px rgba(167, 123, 50, 0.12);
     }
     .stat-card .num { font: 700 28px/1.1 Georgia, serif; color: var(--gold-light); }
     .stat-card .lbl { font: 700 11px/1.3 Montserrat, "Segoe UI", Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.9px; color: var(--muted); margin-top: 3px; }
@@ -43,13 +42,28 @@
     @media (max-width: 980px) {
       .layout { grid-template-columns: 1fr; }
     }
-    .panel { padding: 22px; }
+    .panel {
+      min-width: 0;
+      padding: 22px;
+      border: 1px solid #494037;
+      background: #121113;
+      box-shadow: 0 8px 24px rgba(0,0,0,.16);
+    }
+    .gold-btn, .btn-sm.btn-call {
+      background: #E9C779;
+      border: 1px solid #F1D595;
+      box-shadow: none;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--gold-hot);
+      outline-offset: 3px;
+    }
     .panel-title {
       font: 800 18px/1.2 Montserrat, "Segoe UI", Arial, sans-serif;
       color: var(--gold-light);
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid #8E774F;
+      border-bottom: 1px solid #413932;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -84,7 +98,9 @@
       gap: 8px;
     }
     .chip {
-      padding: 9px 10px;
+      position: relative;
+      min-height: 42px;
+      padding: 8px 28px 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--waiting-border);
       background: linear-gradient(100deg, #1D1B20, #17161B);
@@ -94,14 +110,24 @@
       font-weight: 600;
       text-align: left;
       cursor: pointer;
-      transition: all 0.12s ease;
+      transition: border-color .15s, background-color .15s;
     }
     .chip:hover { border-color: var(--gold); }
-    .chip.selected {
-      background: linear-gradient(180deg, #432701 0%, #20110B 20%, #120B0B 75%, #20110B 100%);
-      border-color: var(--gold-hot);
-      color: var(--gold-light);
-      box-shadow: inset 0 0 10px rgba(214, 154, 56, 0.3);
+    .chip[aria-pressed="true"] {
+      background: #352C1C;
+      border-color: var(--gold);
+      color: var(--gold-hot);
+    }
+    .chip[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      width: 5px;
+      height: 10px;
+      border: solid var(--gold-light);
+      border-width: 0 2px 2px 0;
+      transform: translateY(-60%) rotate(45deg);
     }
     .primary-btn { width: 100%; padding: 13px; font-size: 14px; }
     .stylist-bar {
@@ -111,19 +137,18 @@
       align-items: end;
       margin-bottom: 18px;
       padding: 16px;
-      border: 2px solid var(--gold-hot);
-      border-radius: 17px;
-      background: linear-gradient(180deg, #432701 0%, #20110B 14%, #120B0B 45%, #120B0B 72%, #20110B 90%, #432701 100%);
-      box-shadow: inset 0 0 22px rgba(214, 154, 56, 0.25), 0 0 12px rgba(214, 154, 56, 0.25);
+      border: 1px solid #494037;
+      border-radius: 14px;
+      background: #1D1B1C;
     }
-    .stylist-bar .field { flex: 1; min-width: 220px; margin-bottom: 0; }
+    .stylist-bar .field { flex: 1; min-width: min(220px, 100%); margin-bottom: 0; }
     .call-next-btn { padding: 13px 26px; font-size: 15px; white-space: nowrap; }
     .section-title {
       font: 800 15px/1 Montserrat, "Segoe UI", Arial, sans-serif;
       color: var(--gold-light);
       margin: 18px 0 10px;
       padding-bottom: 8px;
-      border-bottom: 1px solid #8E774F;
+      border-bottom: 1px solid #413932;
       text-transform: uppercase;
       letter-spacing: 0.8px;
     }
@@ -140,10 +165,14 @@
       border-radius: 12px;
     }
     .queue-item.called {
-      border: 2px solid var(--gold-hot);
-      border-radius: 16px;
-      background: linear-gradient(180deg, #432701 0%, #20110B 14%, #120B0B 42%, #120B0B 70%, #20110B 88%, #432701 100%);
-      box-shadow: inset 0 0 18px rgba(214, 154, 56, 0.28), 0 0 10px rgba(214, 154, 56, 0.28);
+      border-color: #786039;
+      background: #262119;
+      box-shadow: inset 4px 0 var(--gold);
+    }
+    @media (max-width: 540px) {
+      .console-wrap { padding-inline: 12px; }
+      .panel { padding: 14px; }
+      .call-next-btn { width: 100%; white-space: normal; padding-inline: 8px; }
     }
     .item-meta strong { font-size: 17px; color: var(--ivory); }
     .item-meta .sub { font-size: 13px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
@@ -168,11 +197,7 @@
       cursor: pointer;
     }
     .btn-serve { background: var(--emerald); color: #052E16; }
-    .btn-call {
-      background: linear-gradient(180deg, #FFF1BD 0%, #F1CD70 50%, #D5A34A 100%);
-      color: #120B0B;
-      border: 1px solid var(--gold-hot);
-    }
+    .btn-call { color: #120B0B; }
     .btn-remove {
       background: rgba(239, 68, 68, 0.16);
       border: 1px solid rgba(239, 68, 68, 0.45);
@@ -263,15 +288,15 @@
           <div class="field">
             <label>Requested Service(s) *</label>
             <div class="chips" id="serviceChips">
-              <button type="button" class="chip" data-service="Men's Haircut">Men's Haircut</button>
-              <button type="button" class="chip" data-service="Beard Trim & Shape">Beard Trim &amp; Shape</button>
-              <button type="button" class="chip" data-service="Royal Hot Towel Shave">Royal Hot Towel Shave</button>
-              <button type="button" class="chip" data-service="Women's Haircut & Styling">Women's Haircut</button>
-              <button type="button" class="chip" data-service="Signature Blowout">Signature Blowout</button>
-              <button type="button" class="chip" data-service="Hair Color / Highlights">Hair Color</button>
-              <button type="button" class="chip" data-service="Kids Haircut">Kids Haircut</button>
-              <button type="button" class="chip" data-service="Facial & Head Massage">Facial &amp; Massage</button>
-              <button type="button" class="chip" data-service="Bridal & Groom Package">Bridal / Groom</button>
+              <button type="button" class="chip" aria-pressed="false" data-service="Men's Haircut">Men's Haircut</button>
+              <button type="button" class="chip" aria-pressed="false" data-service="Beard Trim & Shape">Beard Trim &amp; Shape</button>
+              <button type="button" class="chip" aria-pressed="false" data-service="Royal Hot Towel Shave">Royal Hot Towel Shave</button>
+              <button type="button" class="chip" aria-pressed="false" data-service="Women's Haircut & Styling">Women's Haircut</button>
+              <button type="button" class="chip" aria-pressed="false" data-service="Signature Blowout">Signature Blowout</button>
+              <button type="button" class="chip" aria-pressed="false" data-service="Hair Color / Highlights">Hair Color</button>
+              <button type="button" class="chip" aria-pressed="false" data-service="Kids Haircut">Kids Haircut</button>
+              <button type="button" class="chip" aria-pressed="false" data-service="Facial & Head Massage">Facial &amp; Massage</button>
+              <button type="button" class="chip" aria-pressed="false" data-service="Bridal & Groom Package">Bridal / Groom</button>
             </div>
           </div>
           <div class="field">

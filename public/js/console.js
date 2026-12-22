@@ -62,10 +62,10 @@
     const svc = btn.dataset.service;
     if (selectedServices.has(svc)) {
       selectedServices.delete(svc);
-      btn.classList.remove('selected');
+      btn.setAttribute('aria-pressed', 'false');
     } else {
       selectedServices.add(svc);
-      btn.classList.add('selected');
+      btn.setAttribute('aria-pressed', 'true');
     }
   });
 
@@ -179,7 +179,7 @@
 
       checkinForm.reset();
       selectedServices.clear();
-      document.querySelectorAll('#serviceChips .chip.selected').forEach((el) => el.classList.remove('selected'));
+      document.querySelectorAll('#serviceChips .chip').forEach((el) => el.setAttribute('aria-pressed', 'false'));
       showToast(`Added ${data.customer.name} to waitlist (Position #${data.position})`);
       await refreshQueue();
     } catch (err) {
