@@ -159,3 +159,5 @@ The foundation is built to seamlessly upgrade to V2:
 - **Auto-Matching Engine:** Automatically matches the oldest waiting compatible customer with the next available stylist station.
 - **Staff PIN Authentication:** Secure per-stylist PIN login.
 - **Customer Self-Service Kiosk:** Dedicated walk-in iPad check-in stand at the salon entrance.
+#   P u n j a b i f a m i l y s a l o n  
+ 
