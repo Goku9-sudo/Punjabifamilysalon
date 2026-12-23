@@ -30,7 +30,7 @@ async function runE2eTest() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        name: 'Harpreet Gill',
+        first_name: ' Har Preet ', last_name: 'Gill Singh',
         phone: '(469) 555-7777',
         service: "Men's Haircut",
         notes: 'E2E_PRIVATE_NOTE'
@@ -55,7 +55,10 @@ async function runE2eTest() {
     const displayRes = await fetch(`${baseUrl}/api/display`);
     assert.equal(displayRes.status, 200);
     const displayText = await displayRes.text();
-    assert.ok(displayText.includes('Harpreet G.'));
+    assert.equal(callData.called.name, 'Har Preet Gill Singh');
+    assert.ok(displayText.includes('Har Preet G.'));
+    assert.ok(JSON.parse(displayText).called.some(c => c.first_name === 'Har Preet'));
+    assert.ok(!displayText.includes('Gill'));
     assert.ok(!displayText.includes('555-7777'));
     assert.ok(!displayText.includes('E2E_PRIVATE_NOTE'));
 

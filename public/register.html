@@ -39,6 +39,7 @@
       margin-bottom: 6px;
     }
     .kiosk-header p { color: var(--muted); font-size: 14px; }
+    .name-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 0 12px; }
     .field { margin-bottom: 16px; }
     label {
       display: block;
@@ -168,9 +169,15 @@
       </div>
 
       <form id="kioskForm">
-        <div class="field">
-          <label for="custName">Full Name *</label>
-          <input id="custName" type="text" placeholder="e.g., Jaswinder Singh" required autocomplete="off" />
+        <div class="name-fields">
+          <div class="field">
+            <label for="firstName">First Name *</label>
+            <input id="firstName" name="first_name" type="text" placeholder="Jaswinder" required autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name *</label>
+            <input id="lastName" name="last_name" type="text" placeholder="Singh" required autocomplete="off" />
+          </div>
         </div>
 
         <div class="field">
@@ -262,13 +269,14 @@
       e.preventDefault();
       errorMsg.style.display = 'none';
 
-      const name = document.getElementById('custName').value.trim();
+      const first_name = document.getElementById('firstName').value.trim();
+      const last_name = document.getElementById('lastName').value.trim();
       const phone = phoneInput.value.trim();
       const notes = document.getElementById('custNotes').value.trim();
       const service = Array.from(selectedServices).join(', ');
 
-      if (!name || !phone || !service) {
-        errorMsg.textContent = 'Please enter your name, phone number, and select at least one service.';
+      if (!first_name || !last_name || !phone || !service) {
+        errorMsg.textContent = 'Please enter your first and last names, phone number, and select at least one service.';
         errorMsg.style.display = 'block';
         return;
       }
@@ -280,7 +288,7 @@
         const res = await fetch('/api/checkin', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, phone, service, notes })
+          body: JSON.stringify({ first_name, last_name, phone, service, notes })
         });
         const data = await res.json();
         if (!res.ok) {

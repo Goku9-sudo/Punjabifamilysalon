@@ -151,7 +151,8 @@
 
   checkinForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('nameInput').value.trim();
+    const first_name = document.getElementById('firstName').value.trim();
+    const last_name = document.getElementById('lastName').value.trim();
     const phone = phoneInput.value.trim();
     const notes = document.getElementById('notesInput').value.trim();
     const customSvc = customServiceInput.value.trim();
@@ -160,8 +161,8 @@
     if (customSvc) services.push(customSvc);
     const service = services.join(', ');
 
-    if (!name || !phone || !service) {
-      showToast('Name, phone number, and at least one service are required.', true);
+    if (!first_name || !last_name || !phone || !service) {
+      showToast('First name, last name, phone number, and at least one service are required.', true);
       return;
     }
 
@@ -172,7 +173,7 @@
       const res = await fetch('/api/checkin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, service, notes })
+        body: JSON.stringify({ first_name, last_name, phone, service, notes })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to add customer');

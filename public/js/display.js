@@ -116,8 +116,7 @@
     }
   }
 
-  function speakFirstName(rawName, stylist = '') {
-    const firstName = extractFirstName(rawName);
+  function speakFirstName(firstName, stylist = '') {
     if (!firstName) return;
     const key = firstName.toLowerCase() + '|' + stylist;
     if (recentlyAnnounced.has(key)) return;
@@ -288,7 +287,7 @@
       nextKeys.add(key);
       if (initialized && !seenCalledKeys.has(key)) {
         hasNewCall = true;
-        speakFirstName(item.display_name, item.stylist || '');
+        speakFirstName(item.first_name || extractFirstName(item.display_name), item.stylist || '');
       }
     });
     seenCalledKeys.clear();
@@ -333,7 +332,7 @@
         const payload = JSON.parse(event.data);
         if (payload.type === 'customer_called' && payload.called) {
           calledPage = 0;
-          const spokenName = payload.called.first_name || payload.called.display_name;
+          const spokenName = payload.called.first_name || extractFirstName(payload.called.display_name);
           speakFirstName(spokenName, payload.called.stylist || '');
         }
       } catch (_) {}

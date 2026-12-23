@@ -6,17 +6,13 @@ const {
   removeCustomer,
   getActiveQueue,
   getDisplayQueue,
+  customerNames,
   maskNameForDisplay
 } = require('../database');
 const reportsRouter = require('./reports');
 
 const router = express.Router();
 const sseClients = new Set();
-
-function extractFirstName(fullName) {
-  if (!fullName || typeof fullName !== 'string') return '';
-  return fullName.trim().split(/\s+/)[0] || '';
-}
 
 function broadcastEvent(type, payload = {}) {
   const message = `data: ${JSON.stringify({
@@ -90,10 +86,10 @@ router.get('/display', (req, res) => {
 
 router.post('/checkin', (req, res) => {
   try {
-    const { name, phone, service, notes } = req.body || {};
-    const customer = addCustomer({ name, phone, service, notes });
+    const { name, first_name, last_name, phone, service, notes } = req.body || {};
+    const customer = addCustomer({ name, first_name, last_name, phone, service, notes });
     broadcastEvent('customer_checked_in', {
-      display_name: maskNameForDisplay(customer.name),
+      display_name: maskNameForDisplay(customer),
       position: customer.position
     });
     res.status(201).json({
@@ -129,8 +125,8 @@ router.post('/call-next', (req, res) => {
     // Broadcast strictly sanitized display data (no phone/notes/ID)
     broadcastEvent('customer_called', {
       called: {
-        first_name: extractFirstName(called.name),
-        display_name: maskNameForDisplay(called.name),
+        first_name: customerNames(called).first,
+        display_name: maskNameForDisplay(called),
         service: called.service,
         stylist: called.stylist_name || stylistName
       }

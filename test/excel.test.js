@@ -6,7 +6,7 @@ async function runExcelTest() {
   const sampleEntries = [
     {
       id: 1,
-      name: 'Gurpreet Singh',
+      first_name: 'Gur Preet', last_name: 'Singh',
       phone: '(469) 555-0101',
       service: "Men's Haircut",
       notes: 'Regular',
@@ -46,8 +46,10 @@ async function runExcelTest() {
   assert.ok(sheet, 'Worksheet "Walk-In Queue Report" must exist');
   assert.equal(sheet.getCell('A1').value, 'PUNJABI FAMILY SALON — FRISCO, TEXAS');
   assert.equal(sheet.getCell('B4').value, 2);
-  assert.equal(sheet.getCell('B7').value, 'Gurpreet Singh');
-  assert.equal(sheet.getCell('B8').value, 'Simran Kaur');
+  assert.equal(sheet.getCell('B7').value, 'Gur Preet');
+  assert.equal(sheet.getCell('B8').value, 'Simran');
+  assert.equal(sheet.getCell('C7').value, 'Singh');
+  assert.equal(sheet.getCell('C8').value, 'Kaur');
 
   console.log('PASS: excel.test.js (ExcelJS workbook generation and binary verification)');
 }

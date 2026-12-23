@@ -68,6 +68,7 @@
       align-items: center;
       justify-content: space-between;
     }
+    .name-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 0 12px; }
     .field { margin-bottom: 14px; }
     label {
       display: block;
@@ -277,9 +278,15 @@
           <span class="script-accent" style="font-size:26px;">Walk-In Guest</span>
         </div>
         <form id="checkinForm">
-          <div class="field">
-            <label for="nameInput">Customer Name *</label>
-            <input id="nameInput" type="text" placeholder="e.g., Jaswinder Singh" required autocomplete="off" />
+          <div class="name-fields">
+            <div class="field">
+              <label for="firstName">First Name *</label>
+              <input id="firstName" name="first_name" type="text" placeholder="Jaswinder" required autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="lastName">Last Name *</label>
+              <input id="lastName" name="last_name" type="text" placeholder="Singh" required autocomplete="off" />
+            </div>
           </div>
           <div class="field">
             <label for="phoneInput">Phone Number *</label>

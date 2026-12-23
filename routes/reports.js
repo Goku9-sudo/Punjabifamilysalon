@@ -1,6 +1,6 @@
 const express = require('express');
 const ExcelJS = require('exceljs');
-const { getHistoricalEntries } = require('../database');
+const { getHistoricalEntries, customerNames } = require('../database');
 
 const router = express.Router();
 
@@ -28,7 +28,7 @@ async function buildExcelWorkbook(entries, reportTitle, dateScopeLabel) {
   });
 
   // Brand Header
-  sheet.mergeCells('A1:M1');
+  sheet.mergeCells('A1:N1');
   const titleCell = sheet.getCell('A1');
   titleCell.value = 'PUNJABI FAMILY SALON — FRISCO, TEXAS';
   titleCell.font = { name: 'Calibri', size: 16, bold: true, color: { argb: 'FFF59E0B' } };
@@ -36,7 +36,7 @@ async function buildExcelWorkbook(entries, reportTitle, dateScopeLabel) {
   titleCell.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
   sheet.getRow(1).height = 32;
 
-  sheet.mergeCells('A2:M2');
+  sheet.mergeCells('A2:N2');
   const subCell = sheet.getCell('A2');
   subCell.value = `${reportTitle}  |  Scope: ${dateScopeLabel}  |  Generated: ${new Date().toLocaleString('en-US')}`;
   subCell.font = { name: 'Calibri', size: 11, color: { argb: 'FFE9D5FF' } };
@@ -85,7 +85,8 @@ async function buildExcelWorkbook(entries, reportTitle, dateScopeLabel) {
   // Table Headers (Row 6)
   const headers = [
     'ID',
-    'Customer Name',
+    'First Name',
+    'Last Name',
     'Phone Number',
     'Requested Service',
     'Notes',
@@ -113,9 +114,11 @@ async function buildExcelWorkbook(entries, reportTitle, dateScopeLabel) {
   entries.forEach((entry, index) => {
     const row = sheet.getRow(7 + index);
     row.height = 20;
+    const { first, last } = customerNames(entry);
     const values = [
       entry.id,
-      entry.name || '',
+      first,
+      last,
       entry.phone || '',
       entry.service || '',
       entry.notes || '',
@@ -135,14 +138,14 @@ async function buildExcelWorkbook(entries, reportTitle, dateScopeLabel) {
       cell.font = { name: 'Calibri', size: 10, color: { argb: 'FF111827' } };
       cell.alignment = {
         vertical: 'middle',
-        horizontal: colIdx === 0 || colIdx === 5 || colIdx >= 11 ? 'center' : 'left'
+        horizontal: colIdx === 0 || colIdx === 6 || colIdx >= 12 ? 'center' : 'left'
       };
 
-      if (index % 2 === 1 && colIdx !== 5) {
+      if (index % 2 === 1 && colIdx !== 6) {
         cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF9FAFB' } };
       }
 
-      if (colIdx === 5) {
+      if (colIdx === 6) {
         const style = STATUS_STYLES[entry.status] || { fill: 'FFF3F4F6', font: 'FF374151' };
         cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: style.fill } };
         cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: style.font } };
@@ -151,7 +154,7 @@ async function buildExcelWorkbook(entries, reportTitle, dateScopeLabel) {
   });
 
   // Column widths
-  const widths = [8, 22, 16, 28, 26, 12, 22, 20, 20, 20, 20, 12, 14];
+  const widths = [8, 22, 22, 16, 28, 26, 12, 22, 20, 20, 20, 20, 12, 14];
   widths.forEach((w, idx) => {
     sheet.getColumn(idx + 1).width = w;
   });

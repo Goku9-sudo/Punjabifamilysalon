@@ -22,6 +22,8 @@ function initDb() {
     CREATE TABLE IF NOT EXISTS queue_entries (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
+      first_name TEXT,
+      last_name TEXT,
       phone TEXT NOT NULL,
       service TEXT NOT NULL,
       notes TEXT DEFAULT '',
@@ -36,16 +38,35 @@ function initDb() {
 
     CREATE INDEX IF NOT EXISTS idx_status_created ON queue_entries (status, created_at);
   `);
+  // Preserve legacy rows without guessing where their surname starts.
+  const columns = db.prepare('PRAGMA table_info(queue_entries)').all();
+  for (const field of ['first_name', 'last_name']) {
+    if (!columns.some(column => column.name === field)) {
+      db.exec('ALTER TABLE queue_entries ADD COLUMN ' + field + ' TEXT');
+    }
+  }
 }
 
 initDb();
 
+function customerNames({ first_name, last_name, name }) {
+  if (first_name != null || last_name != null) {
+    return {
+      first: typeof first_name === 'string' ? first_name.trim() : '',
+      last: typeof last_name === 'string' ? last_name.trim() : ''
+    };
+  }
+  const [first, ...rest] = (typeof name === 'string' ? name.trim() : '').split(/\s+/);
+  return { first, last: rest.join(' ') };
+}
+
 /**
  * Add a new customer to the waitlist (status: WAITING)
  */
-function addCustomer({ name, phone, service, notes = '' }) {
-  if (!name || !name.trim()) {
-    throw new Error('Customer name is required');
+function addCustomer({ name, first_name, last_name, phone, service, notes = '' }) {
+  const { first, last } = customerNames({ name, first_name, last_name });
+  if (!first || (!last && (first_name !== undefined || last_name !== undefined))) {
+    throw new Error('First and last name are required');
   }
   if (!phone || !phone.trim()) {
     throw new Error('Phone number is required');
@@ -54,17 +75,17 @@ function addCustomer({ name, phone, service, notes = '' }) {
     throw new Error('Service selection is required');
   }
 
-  const cleanName = name.trim();
+  const cleanName = [first, last].filter(Boolean).join(' ');
   const cleanPhone = phone.trim();
   const cleanService = service.trim();
   const cleanNotes = (notes || '').trim();
 
   const insertStmt = db.prepare(`
-    INSERT INTO queue_entries (name, phone, service, notes, status, created_at, updated_at)
-    VALUES (?, ?, ?, ?, 'WAITING', datetime('now', 'localtime'), datetime('now', 'localtime'))
+    INSERT INTO queue_entries (name, first_name, last_name, phone, service, notes, status, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, 'WAITING', datetime('now', 'localtime'), datetime('now', 'localtime'))
   `);
 
-  const info = insertStmt.run(cleanName, cleanPhone, cleanService, cleanNotes);
+  const info = insertStmt.run(cleanName, first, last, cleanPhone, cleanService, cleanNotes);
   const newId = Number(info.lastInsertRowid);
 
   // Return the newly created record with its waiting position
@@ -230,13 +251,9 @@ function getActiveQueue() {
 /**
  * Mask customer name for public TV display (e.g. "Rajesh Kumar" -> "Rajesh K.", or "Aman" -> "Aman")
  */
-function maskNameForDisplay(fullName) {
-  if (!fullName) return '';
-  const parts = fullName.trim().split(/\s+/);
-  if (parts.length === 1) return parts[0];
-  const firstAndMiddle = parts.slice(0, -1).join(' ');
-  const lastInitial = parts[parts.length - 1][0].toUpperCase() + '.';
-  return `${firstAndMiddle} ${lastInitial}`;
+function maskNameForDisplay(customer) {
+  const { first, last } = customerNames(typeof customer === 'string' ? { name: customer } : customer);
+  return last ? first + ' ' + Array.from(last)[0].toUpperCase() + '.' : first;
 }
 
 /**
@@ -261,7 +278,7 @@ function formatTime12h(timestampStr) {
  */
 function getDisplayQueue() {
   const stmt = db.prepare(`
-    SELECT id, name, service, stylist_name, status, called_at, created_at,
+    SELECT id, name, first_name, last_name, service, stylist_name, status, called_at, created_at,
       CAST(ROUND((julianday('now', 'localtime') - julianday(created_at)) * 1440) AS INTEGER) AS wait_duration_min
     FROM queue_entries
     WHERE status IN ('CALLED', 'WAITING')
@@ -273,7 +290,8 @@ function getDisplayQueue() {
 
   const lobby = rawList.map((cust, idx) => ({
     position: idx + 1,
-    display_name: maskNameForDisplay(cust.name),
+    first_name: customerNames(cust).first,
+    display_name: maskNameForDisplay(cust),
     service: cust.service,
     status: cust.status,
     stylist: cust.stylist_name || 'Stylist',
@@ -304,6 +322,8 @@ function getHistoricalEntries(dateStr = null) {
     SELECT
       id,
       name,
+      first_name,
+      last_name,
       phone,
       service,
       notes,
@@ -351,6 +371,7 @@ module.exports = {
   getActiveQueue,
   getDisplayQueue,
   getHistoricalEntries,
+  customerNames,
   maskNameForDisplay,
   formatTime12h
 };
