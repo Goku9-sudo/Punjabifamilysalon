@@ -13,6 +13,7 @@ initDb();
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+require('./auth')(app);
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Mount API routes

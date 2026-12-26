@@ -1,0 +1,56 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in | Punjabi Family Salon</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:radial-gradient(ellipse at top,#390d39,transparent 65%),#101012; color:#faf6ef; font:16px/1.45 "Segoe UI",sans-serif; color-scheme:dark }
+  main { width:min(420px,92vw); padding:clamp(22px,5vw,38px); background:#1b191d; border:1px solid #4b4042; border-radius:22px; box-shadow:0 16px 60px #0005 }
+  .logo { width:72px; height:72px; border-radius:50%; margin:auto; border:1px solid #eac988; background:url(/assets/display/brand-panel.png) 50% 10% / 230% auto }
+  h1 { text-align:center; font:28px Georgia,serif; margin:16px 0 26px }
+  label { display:block; margin-top:16px; font-size:14px; font-weight:600 }
+  input,button { width:100%; margin-top:6px; padding:12px; border:1px solid #514950; border-radius:10px; background:#121114; color:inherit; font:16px "Segoe UI",sans-serif }
+  :focus-visible { outline:2px solid #eac988; outline-offset:2px }
+  button { margin-top:22px; background:#eac988; color:#211809; font-weight:bold; cursor:pointer }
+  p { color:#c9c1ca; font-size:14px; margin:10px 0 0 }
+  [role=alert] { color:#ffb7b7 }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"></div>
+  <h1>Punjabi Family Salon</h1>
+  <form action="/login" method="post">
+    <label>Username<input name="user" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p><a href="/register" target="_blank" rel="noopener" style="color:#eac988">Customer check-in</a> &middot; <a href="/display" target="_blank" rel="noopener" style="color:#eac988">TV display</a></p>
+    <p role="alert"></p>
+    <button>Sign in</button>
+  </form>
+</main>
+<script>
+const form = document.querySelector('form');
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const error = document.querySelector('[role=alert]');
+  const button = form.querySelector('button');
+  button.disabled = true;
+  error.textContent = '';
+  try {
+    if (!window.isSecureContext) throw new Error('Open this page over HTTPS or on localhost.');
+    const response = await fetch('/login', { method:'POST', body:new URLSearchParams(new FormData(form)) });
+    const data = await response.json();
+    if (response.ok) location.replace(data.home);
+    else error.textContent = data.error;
+  } catch {
+    error.textContent = window.isSecureContext ? 'Unable to sign in. Please try again.' : 'Use HTTPS or localhost to sign in.';
+  } finally {
+    form.elements.password.value = '';
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

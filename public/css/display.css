@@ -619,7 +619,8 @@ body.display-only {
 }
 
 
-.sound-test {
+.display-controls { display: flex; gap: 12px; white-space: nowrap; }
+.display-controls button {
   border: 1px solid #d1ac58;
   border-radius: 24px;
   background: #301e10;
@@ -628,4 +629,4 @@ body.display-only {
   padding: 10px 22px;
   cursor: pointer;
 }
-.sound-test:focus-visible { outline: 3px solid white; }
+.display-controls button:focus-visible { outline: 3px solid white; }

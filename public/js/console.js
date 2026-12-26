@@ -143,6 +143,7 @@
   async function refreshQueue() {
     try {
       const res = await fetch('/api/queue');
+      if (res.status === 401 || res.status === 403) return location.replace('/login');
       if (!res.ok) return;
       const data = await res.json();
       renderQueue(data);

@@ -75,11 +75,22 @@
     );
   }
 
-  const soundButton = document.createElement('button');
-  soundButton.type = 'button';
-  soundButton.className = 'sound-test';
-  soundButton.textContent = 'Enable sound';
-  document.querySelector('.footer-right').before(soundButton);
+  const fullscreen = document.getElementById('fullscreen');
+  function syncFullscreen() {
+    fullscreen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+  }
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      fullscreen.textContent = 'Use browser fullscreen';
+      setTimeout(syncFullscreen, 4000);
+    }
+  });
+
+  const soundButton = document.querySelector('.sound-test');
   const synth = window.speechSynthesis;
   if (!synth || !window.SpeechSynthesisUtterance) {
     soundButton.textContent = 'Voice unavailable';
@@ -307,6 +318,7 @@
   async function refreshDisplay() {
     try {
       const res = await fetch('/api/display', { cache: 'no-store' });
+      if (res.status === 401 || res.status === 403) return location.replace('/login');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       applyQueueData(data);
